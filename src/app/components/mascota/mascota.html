@@ -1,0 +1,71 @@
+<div class="container">
+
+    <h1>Mantenimiento Mascotas</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Datos de la mascota</h5>
+        <!--</form>-->
+            
+                <input type="hidden" id="id-mascota" [(ngModel)]="mascota.id"/>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp" [(ngModel)]="mascota">
+                    <div id="nombreHelp" class="form-text">Ingrese nombre de mascota</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="edad" class="form-label">Edad:</label>
+                    <input type="number" class="form-control" id="edad" aria-describedby="edadHelp" [(ngModel)]="mascota.edad">
+                    <div id="edadHelp" class="form-text">Ingrese la edad de la mascota</div>
+                </div>
+
+                <button type="button" class="btn btn-success" (click)="guardar()" (click)="actualizar(mascota)">{{enEdicion ? "Editar": "Guardar"}}</button>
+                
+            
+             <!--</form>-->
+            <br>
+            <h2>Listado Mascotas</h2>
+            <table class="table" table-hover>
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Edad</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(mascota of mascotas; track mascota.id){
+                        <tr>
+                            <th scope="row">{{ mascota.id }}</th>
+                            <td>{{ mascota.nombre }}</td>
+                            <td>{{ mascota.edad }}</td>
+                            <td>
+                                <button type="button" class="btn btn-primary" style="margin-right: 10px;" >Editar</button>&nbsp;
+                                <button type="button" class="btn btn-danger" (click)="eliminar(mascota.id)">Eliminar</button>&nbsp;
+                            </td>
+                        </tr>
+                    }
+                    <tr>
+                        <th scope="row">2</th>
+                        <td>Jacob</td>
+                        <td>15</td>
+                        <td>
+                            <button type="button" class="btn btn-primary" style="margin-right: 10px;" (click)="actualizar(mascota)">Editar</button>&nbsp;
+                            <button type="button" class="btn btn-danger" (click)="eliminar(mascota.id)">Eliminar</button>&nbsp;
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">3</th>
+                        <td>John</td>
+                        <td>16</td>
+                        <td>
+                            <button type="button" class="btn btn-primary" style="margin-right: 10px;" (click)="actualizar(mascota)">Editar</button>&nbsp;
+                            <button type="button" class="btn btn-danger" (click)="eliminar(mascota.id)">Eliminar</button>&nbsp;
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
